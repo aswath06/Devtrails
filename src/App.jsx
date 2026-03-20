@@ -10,6 +10,9 @@ import PlansPage from './pages/PlansPage';
 import ClaimsPage from './pages/ClaimsPage';
 import AnalyticsPage from './pages/AnalyticsPage';
 import ProfilePage from './pages/ProfilePage';
+import AdminDashboardPage from './pages/AdminDashboardPage';
+import FraudDetectionPage from './pages/FraudDetectionPage';
+import TriggerSimulationPage from './pages/TriggerSimulationPage';
 
 function ProtectedRoute({ children }) {
   const { user } = useAuth();
@@ -64,7 +67,10 @@ function AppRoutes() {
         <Route path="/plans" element={<PlansPage />} />
         <Route path="/claims" element={<ClaimsPage />} />
         <Route path="/analytics" element={<AnalyticsPage />} />
+        <Route path="/trigger-sim" element={<TriggerSimulationPage />} />
         <Route path="/profile" element={<ProfilePage />} />
+        <Route path="/admin" element={<AdminDashboardPage />} />
+        <Route path="/fraud" element={<FraudDetectionPage />} />
       </Route>
 
       {/* Fallback */}
