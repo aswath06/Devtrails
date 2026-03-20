@@ -10,6 +10,9 @@ import {
   Moon,
   Zap,
   X,
+  ShieldAlert,
+  Radio,
+  PieChart,
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { useTheme } from '../../context/ThemeContext';
@@ -19,7 +22,13 @@ const navItems = [
   { to: '/plans', icon: Shield, label: 'Insurance Plans' },
   { to: '/claims', icon: FileText, label: 'Claims' },
   { to: '/analytics', icon: BarChart3, label: 'Analytics' },
+  { to: '/trigger-sim', icon: Radio, label: 'Trigger Simulation' },
   { to: '/profile', icon: User, label: 'Profile' },
+];
+
+const adminItems = [
+  { to: '/admin', icon: PieChart, label: 'Insurer Dashboard' },
+  { to: '/fraud', icon: ShieldAlert, label: 'Fraud Detection' },
 ];
 
 export default function Sidebar({ open, onClose }) {
@@ -67,7 +76,7 @@ export default function Sidebar({ open, onClose }) {
           </div>
 
           {/* Nav links */}
-          <nav className="flex-1 space-y-1">
+          <nav className="flex-1 space-y-1 overflow-y-auto">
             {navItems.map((item) => (
               <NavLink
                 key={item.to}
@@ -81,6 +90,24 @@ export default function Sidebar({ open, onClose }) {
                 <span>{item.label}</span>
               </NavLink>
             ))}
+
+            {/* Admin section */}
+            <div className="pt-4 mt-4 border-t border-surface-200 dark:border-surface-700">
+              <p className="px-4 mb-2 text-[10px] font-bold uppercase tracking-widest text-surface-400">Admin</p>
+              {adminItems.map((item) => (
+                <NavLink
+                  key={item.to}
+                  to={item.to}
+                  onClick={onClose}
+                  className={({ isActive }) =>
+                    isActive ? 'nav-link-active' : 'nav-link'
+                  }
+                >
+                  <item.icon size={20} />
+                  <span>{item.label}</span>
+                </NavLink>
+              ))}
+            </div>
           </nav>
 
           {/* Bottom actions */}

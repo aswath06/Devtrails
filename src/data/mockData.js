@@ -25,8 +25,8 @@ export const insurancePlans = [
     coverage: 2000,
     description: 'Essential income protection for new delivery partners',
     features: [
-      'Weather disruption cover (up to ₹500/day)',
-      'Accident protection (₹2,000)',
+      'Weather disruption cover (up to ₹500/day lost income)',
+      'Heavy rain & flood income protection',
       'Basic AI risk alerts',
       'Manual claim filing',
     ],
@@ -42,8 +42,8 @@ export const insurancePlans = [
     description: 'Comprehensive coverage for full-time delivery partners',
     features: [
       'All Basic Shield features',
-      'Pollution & curfew cover (₹800/day)',
-      'Enhanced coverage (₹5,000)',
+      'Pollution & curfew income cover (₹800/day)',
+      'App outage & zone closure protection',
       'Auto-triggered claims',
       'Priority support',
     ],
@@ -59,10 +59,10 @@ export const insurancePlans = [
     description: 'Premium protection with maximum coverage & benefits',
     features: [
       'All Pro Shield features',
-      'Maximum coverage (₹10,000)',
+      'Maximum income cover (₹10,000/week)',
       'Multi-platform support',
-      'Festival surge protection',
-      'Family emergency cover',
+      'Festival surge & demand drop protection',
+      'Natural disaster income shield',
       'Dedicated account manager',
     ],
     color: 'from-amber-500 to-orange-600',
@@ -254,3 +254,169 @@ export const getDynamicPricing = (basePrice, riskLevel) => {
   const multiplier = multipliers[riskLevel] || 1.0;
   return Math.round(basePrice * multiplier);
 };
+
+// ─── Admin / Insurer Analytics ────────────────────────
+export const adminStats = {
+  totalPolicies: 52340,
+  activePolicies: 48120,
+  totalPremiumCollected: 2356800,
+  totalClaimsPaid: 1847200,
+  lossRatio: 78.4,
+  avgClaimTime: '1.8 hrs',
+  fraudDetected: 47,
+  fraudSavings: 184500,
+};
+
+export const weeklyLossRatios = [
+  { week: 'W1', premiums: 294200, claims: 218400, ratio: 74.2 },
+  { week: 'W2', premiums: 301500, claims: 258300, ratio: 85.7 },
+  { week: 'W3', premiums: 287800, claims: 198700, ratio: 69.0 },
+  { week: 'W4', premiums: 312400, claims: 267100, ratio: 85.5 },
+  { week: 'W5', premiums: 298600, claims: 221400, ratio: 74.1 },
+  { week: 'W6', premiums: 305100, claims: 243800, ratio: 79.9 },
+  { week: 'W7', premiums: 318200, claims: 248900, ratio: 78.2 },
+  { week: 'W8', premiums: 289400, claims: 190600, ratio: 65.9 },
+];
+
+export const predictiveRisk = [
+  { day: 'Mon', predicted: 42, actual: 38 },
+  { day: 'Tue', predicted: 55, actual: 51 },
+  { day: 'Wed', predicted: 38, actual: 44 },
+  { day: 'Thu', predicted: 65, actual: 62 },
+  { day: 'Fri', predicted: 72, actual: 78 },
+  { day: 'Sat', predicted: 48, actual: 45 },
+  { day: 'Sun', predicted: 35, actual: 32 },
+];
+
+export const claimsByZone = [
+  { zone: 'Koramangala', claims: 124, amount: 58200, risk: 'High' },
+  { zone: 'HSR Layout', claims: 98, amount: 44100, risk: 'High' },
+  { zone: 'Whitefield', claims: 87, amount: 41500, risk: 'Medium' },
+  { zone: 'Indiranagar', claims: 65, amount: 28900, risk: 'Medium' },
+  { zone: 'Jayanagar', claims: 42, amount: 19800, risk: 'Low' },
+  { zone: 'MG Road', claims: 38, amount: 17200, risk: 'Low' },
+];
+
+// ─── Fraud Detection ──────────────────────────────────
+export const fraudAlerts = [
+  {
+    id: 'FRD-101',
+    workerId: 'USR-3842',
+    workerName: 'Suresh P.',
+    type: 'GPS Spoofing',
+    description: 'GPS location mismatch: Worker claimed disruption in Koramangala but device GPS shows Yelahanka (28 km away).',
+    riskScore: 92,
+    status: 'Flagged',
+    timestamp: '2026-03-20T08:45:00',
+    evidence: ['GPS coordinates mismatch', 'No delivery activity in claimed zone', 'Pattern: 3rd similar claim this month'],
+  },
+  {
+    id: 'FRD-102',
+    workerId: 'USR-5190',
+    workerName: 'Manoj K.',
+    type: 'Duplicate Claim',
+    description: 'Duplicate claim detected: Worker submitted claim for same rain event (CLM-4521) already paid out on March 19.',
+    riskScore: 88,
+    status: 'Blocked',
+    timestamp: '2026-03-19T16:20:00',
+    evidence: ['Exact same event ID reference', 'Payout already processed', 'Submitted within 24hrs of original'],
+  },
+  {
+    id: 'FRD-103',
+    workerId: 'USR-7721',
+    workerName: 'Deepak R.',
+    type: 'Fake Weather Claim',
+    description: 'Weather data mismatch: Worker claims heavy rain disruption but IMD/OpenWeather shows clear skies in their zone.',
+    riskScore: 85,
+    status: 'Under Review',
+    timestamp: '2026-03-18T14:10:00',
+    evidence: ['No rainfall recorded by IMD', 'OpenWeather API: Clear sky', 'Neighbouring workers active during claimed period'],
+  },
+  {
+    id: 'FRD-104',
+    workerId: 'USR-4455',
+    workerName: 'Ravi S.',
+    type: 'Activity Anomaly',
+    description: 'Worker was inactive for 3 weeks before filing multiple high-value claims in rapid succession on re-joining.',
+    riskScore: 74,
+    status: 'Under Review',
+    timestamp: '2026-03-17T10:30:00',
+    evidence: ['No delivery activity for 21 days', '4 claims filed in 48 hours', 'Total claimed: ₹3,200 vs ₹0 premiums in gap'],
+  },
+  {
+    id: 'FRD-105',
+    workerId: 'USR-2103',
+    workerName: 'Arun M.',
+    type: 'Location Anomaly',
+    description: 'Worker registered in Bangalore but filed claim for disruption event in Chennai. No platform activity in Chennai.',
+    riskScore: 69,
+    status: 'Flagged',
+    timestamp: '2026-03-16T09:00:00',
+    evidence: ['Registration zone: Bangalore', 'Claim zone: Chennai', 'No delivery logs in Chennai'],
+  },
+];
+
+export const fraudStats = {
+  totalScanned: 3847,
+  flagged: 47,
+  blocked: 12,
+  underReview: 18,
+  cleared: 17,
+  savingsThisMonth: 184500,
+  detectionRate: 98.2,
+  falsePositiveRate: 2.1,
+};
+
+// ─── Parametric Triggers ──────────────────────────────
+export const triggerEvents = [
+  {
+    id: 'TRG-RAIN',
+    name: 'Heavy Rainfall',
+    icon: 'cloud-rain',
+    description: 'Rainfall exceeds 65mm/hr in worker zone',
+    threshold: '65 mm/hr',
+    source: 'IMD + OpenWeather API',
+    avgPayout: 480,
+    color: 'from-blue-500 to-cyan-600',
+  },
+  {
+    id: 'TRG-AQI',
+    name: 'Severe Air Pollution',
+    icon: 'wind',
+    description: 'AQI exceeds 300 (Hazardous) in worker zone',
+    threshold: 'AQI > 300',
+    source: 'CPCB + IQAir API',
+    avgPayout: 350,
+    color: 'from-amber-500 to-orange-600',
+  },
+  {
+    id: 'TRG-HEAT',
+    name: 'Extreme Heat',
+    icon: 'thermometer',
+    description: 'Temperature exceeds 42°C with heat advisory',
+    threshold: '> 42°C',
+    source: 'IMD Weather Station',
+    avgPayout: 400,
+    color: 'from-red-500 to-rose-600',
+  },
+  {
+    id: 'TRG-FLOOD',
+    name: 'Urban Flooding',
+    icon: 'waves',
+    description: 'Waterlogging reported on major delivery routes',
+    threshold: 'Route blockage > 3hrs',
+    source: 'Municipal + Traffic API',
+    avgPayout: 720,
+    color: 'from-indigo-500 to-blue-600',
+  },
+  {
+    id: 'TRG-CURFEW',
+    name: 'Curfew / Bandh',
+    icon: 'alert-triangle',
+    description: 'Official curfew or bandh declared in zone',
+    threshold: 'Government notification',
+    source: 'News API + Gov portals',
+    avgPayout: 600,
+    color: 'from-purple-500 to-violet-600',
+  },
+];
