@@ -1,6 +1,5 @@
 import { useState, useRef, useEffect } from 'react';
 import { Bell, Check } from 'lucide-react';
-import { notifications as mockNotifications } from '../../data/mockData';
 
 const typeStyles = {
   success: 'bg-accent-100 dark:bg-accent-900/30 text-accent-600 dark:text-accent-400',
@@ -10,7 +9,7 @@ const typeStyles = {
 
 export default function NotificationBell() {
   const [open, setOpen] = useState(false);
-  const [notifications, setNotifications] = useState(mockNotifications);
+  const [notifications, setNotifications] = useState([]);
   const ref = useRef(null);
 
   const unreadCount = notifications.filter((n) => !n.read).length;

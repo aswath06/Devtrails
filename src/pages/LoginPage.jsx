@@ -19,10 +19,15 @@ export default function LoginPage() {
       return;
     }
     try {
-      await login(email, password);
-      navigate('/dashboard');
-    } catch {
-      setError('Login failed');
+      const userData = await login(email, password);
+      // Admin Redirection
+      if (userData.role === 'admin') {
+        navigate('/admin-dashboard');
+      } else {
+        navigate('/dashboard');
+      }
+    } catch (err) {
+      setError(err.message || 'Login failed');
     }
   };
 

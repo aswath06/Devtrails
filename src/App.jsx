@@ -11,17 +11,36 @@ import ClaimsPage from './pages/ClaimsPage';
 import AnalyticsPage from './pages/AnalyticsPage';
 import ProfilePage from './pages/ProfilePage';
 import AdminDashboardPage from './pages/AdminDashboardPage';
+import AdminManagementPage from './pages/AdminManagementPage';
 import FraudDetectionPage from './pages/FraudDetectionPage';
 import TriggerSimulationPage from './pages/TriggerSimulationPage';
 
 function ProtectedRoute({ children }) {
-  const { user } = useAuth();
+  const { user, isInitialLoading } = useAuth();
+  
+  if (isInitialLoading) {
+    return (
+      <div className="min-h-screen bg-[#0F172A] flex items-center justify-center">
+        <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-blue-500"></div>
+      </div>
+    );
+  }
+  
   if (!user) return <Navigate to="/login" replace />;
   return children;
 }
 
 function PublicRoute({ children }) {
-  const { user } = useAuth();
+  const { user, isInitialLoading } = useAuth();
+  
+  if (isInitialLoading) {
+    return (
+      <div className="min-h-screen bg-[#0F172A] flex items-center justify-center">
+        <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-blue-500"></div>
+      </div>
+    );
+  }
+  
   if (user) return <Navigate to="/dashboard" replace />;
   return children;
 }
@@ -69,7 +88,8 @@ function AppRoutes() {
         <Route path="/analytics" element={<AnalyticsPage />} />
         <Route path="/trigger-sim" element={<TriggerSimulationPage />} />
         <Route path="/profile" element={<ProfilePage />} />
-        <Route path="/admin" element={<AdminDashboardPage />} />
+        <Route path="/admin-dashboard" element={<AdminDashboardPage />} />
+        <Route path="/admin-management" element={<AdminManagementPage />} />
         <Route path="/fraud" element={<FraudDetectionPage />} />
       </Route>
 

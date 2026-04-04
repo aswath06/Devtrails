@@ -18,21 +18,22 @@ import { useAuth } from '../../context/AuthContext';
 import { useTheme } from '../../context/ThemeContext';
 
 const navItems = [
-  { to: '/dashboard', icon: LayoutDashboard, label: 'Dashboard' },
-  { to: '/plans', icon: Shield, label: 'Insurance Plans' },
-  { to: '/claims', icon: FileText, label: 'Claims' },
-  { to: '/analytics', icon: BarChart3, label: 'Analytics' },
-  { to: '/trigger-sim', icon: Radio, label: 'Trigger Simulation' },
-  { to: '/profile', icon: User, label: 'Profile' },
+  { to: '/dashboard', icon: LayoutDashboard, label: 'Dashboard', role: 'user' },
+  { to: '/plans', icon: Shield, label: 'Insurance Plans', role: 'user' },
+  { to: '/claims', icon: FileText, label: 'Claims', role: 'user' },
+  { to: '/analytics', icon: BarChart3, label: 'Analytics', role: 'user' },
+  { to: '/trigger-sim', icon: Radio, label: 'Trigger Simulation', role: 'user' },
+  { to: '/profile', icon: User, label: 'Profile' }, // Shared
 ];
 
 const adminItems = [
-  { to: '/admin', icon: PieChart, label: 'Insurer Dashboard' },
+  { to: '/admin-dashboard', icon: PieChart, label: 'Insurer Dashboard' },
+  { to: '/admin-management', icon: ShieldAlert, label: 'Admin Management' },
   { to: '/fraud', icon: ShieldAlert, label: 'Fraud Detection' },
 ];
 
 export default function Sidebar({ open, onClose }) {
-  const { logout } = useAuth();
+  const { user, logout } = useAuth();
   const { darkMode, toggleTheme } = useTheme();
   const navigate = useNavigate();
 
@@ -40,6 +41,8 @@ export default function Sidebar({ open, onClose }) {
     logout();
     navigate('/');
   };
+
+  const filteredNavItems = navItems.filter(item => !item.role || item.role === user?.role);
 
   return (
     <>
@@ -76,8 +79,8 @@ export default function Sidebar({ open, onClose }) {
           </div>
 
           {/* Nav links */}
-          <nav className="flex-1 space-y-1 overflow-y-auto">
-            {navItems.map((item) => (
+          <nav className="flex-1 space-y-1 overflow-y-auto shadow-inner-transparent">
+            {user?.role === 'user' && filteredNavItems.map((item) => (
               <NavLink
                 key={item.to}
                 to={item.to}
@@ -92,22 +95,24 @@ export default function Sidebar({ open, onClose }) {
             ))}
 
             {/* Admin section */}
-            <div className="pt-4 mt-4 border-t border-surface-200 dark:border-surface-700">
-              <p className="px-4 mb-2 text-[10px] font-bold uppercase tracking-widest text-surface-400">Admin</p>
-              {adminItems.map((item) => (
-                <NavLink
-                  key={item.to}
-                  to={item.to}
-                  onClick={onClose}
-                  className={({ isActive }) =>
-                    isActive ? 'nav-link-active' : 'nav-link'
-                  }
-                >
-                  <item.icon size={20} />
-                  <span>{item.label}</span>
-                </NavLink>
-              ))}
-            </div>
+            {user?.role === 'admin' && (
+              <div className="space-y-1">
+                <p className="px-4 mb-2 text-[10px] font-bold uppercase tracking-widest text-surface-400">Admin Panel</p>
+                {adminItems.map((item) => (
+                  <NavLink
+                    key={item.to}
+                    to={item.to}
+                    onClick={onClose}
+                    className={({ isActive }) =>
+                      isActive ? 'nav-link-active' : 'nav-link'
+                    }
+                  >
+                    <item.icon size={20} />
+                    <span>{item.label}</span>
+                  </NavLink>
+                ))}
+              </div>
+            )}
           </nav>
 
           {/* Bottom actions */}

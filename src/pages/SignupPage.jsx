@@ -25,8 +25,8 @@ export default function SignupPage() {
     try {
       await signup(name, email, password, platform);
       navigate('/dashboard');
-    } catch {
-      setError('Signup failed');
+    } catch (err) {
+      setError(err.message || 'Signup failed');
     }
   };
 
