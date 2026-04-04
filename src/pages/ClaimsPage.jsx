@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
-import { FileText, IndianRupee, Clock, CheckCircle2 } from 'lucide-react';
+import { FileText, Clock, CheckCircle2, XCircle, AlertTriangle, Search, Filter, Plus, ExternalLink, IndianRupee } from 'lucide-react';
+import { API_BASE_URL } from '../config/api';
 import StatCard from '../components/ui/StatCard';
 import ClaimTimeline from '../components/ui/ClaimTimeline';
 import LoadingSkeleton from '../components/ui/LoadingSkeleton';
@@ -13,7 +14,7 @@ export default function ClaimsPage() {
     const fetchClaims = async () => {
       try {
         const token = localStorage.getItem('token');
-        const response = await fetch('http://localhost:3000/api/user/dashboard', {
+        const response = await fetch(`${API_BASE_URL}/user/dashboard`, {
           headers: { 'Authorization': `Bearer ${token}` }
         });
         const data = await response.json();
@@ -103,11 +104,10 @@ export default function ClaimsPage() {
           <button
             key={f}
             onClick={() => setFilter(f)}
-            className={`px-4 py-2 rounded-xl text-sm font-medium transition-all duration-200 ${
-              filter === f
+            className={`px-4 py-2 rounded-xl text-sm font-medium transition-all duration-200 ${filter === f
                 ? 'bg-primary-500 text-white shadow-lg shadow-primary-500/30'
                 : 'bg-surface-100 dark:bg-surface-800 text-surface-600 dark:text-surface-400 hover:bg-surface-200 dark:hover:bg-surface-700'
-            }`}
+              }`}
           >
             {f}
           </button>

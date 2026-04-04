@@ -3,6 +3,7 @@ import {
   ShieldAlert, Eye, Ban, Clock, CheckCircle2, XCircle,
   MapPin, AlertTriangle, Copy, Activity, Search, Filter,
 } from 'lucide-react';
+import { API_BASE_URL } from '../config/api';
 import LoadingSkeleton from '../components/ui/LoadingSkeleton';
 
 const statusConfig = {
@@ -31,11 +32,11 @@ export default function FraudDetectionPage() {
     const fetchFraud = async () => {
       try {
         const token = localStorage.getItem('token');
-        const response = await fetch('http://localhost:3000/api/admin/stats', {
+        const response = await fetch(`${API_BASE_URL}/admin/stats`, {
           headers: { 'Authorization': `Bearer ${token}` }
         });
         const result = await response.json();
-        
+
         // Mocking detailed fraud alerts since backend doesn't have a specific table yet, 
         // but stats come from the real backend.
         setData({
@@ -185,10 +186,10 @@ export default function FraudDetectionPage() {
             </div>
           );
         }) : (
-           <div className="text-center p-12 bg-surface-50 dark:bg-surface-800/50 rounded-2xl border border-dashed border-surface-200 dark:border-surface-700">
-              <ShieldAlert size={40} className="mx-auto text-surface-300 mb-3" />
-              <p className="text-surface-500 italic">No fraud alerts found at this time.</p>
-           </div>
+          <div className="text-center p-12 bg-surface-50 dark:bg-surface-800/50 rounded-2xl border border-dashed border-surface-200 dark:border-surface-700">
+            <ShieldAlert size={40} className="mx-auto text-surface-300 mb-3" />
+            <p className="text-surface-500 italic">No fraud alerts found at this time.</p>
+          </div>
         )}
       </div>
     </div>

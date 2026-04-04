@@ -5,6 +5,7 @@ import {
 } from 'lucide-react';
 import LoadingSkeleton from '../components/ui/LoadingSkeleton';
 import { useAuth } from '../context/AuthContext';
+import { API_BASE_URL } from '../config/api';
 
 export default function ProfilePage() {
   const { user: authUser } = useAuth();
@@ -15,7 +16,7 @@ export default function ProfilePage() {
     const fetchProfile = async () => {
       try {
         const token = localStorage.getItem('token');
-        const response = await fetch('http://localhost:3000/api/user/dashboard', {
+        const response = await fetch(`${API_BASE_URL}/user/dashboard`, {
           headers: { 'Authorization': `Bearer ${token}` }
         });
         const result = await response.json();
@@ -118,9 +119,9 @@ export default function ProfilePage() {
               </div>
             </div>
           ) : (
-             <div className="glass-card-static animate-slide-up" style={{ animationDelay: '200ms' }}>
-                <p className="text-sm text-surface-500 dark:text-surface-400 italic">No active policy found. Upgrade in the Insurance Plans section.</p>
-             </div>
+            <div className="glass-card-static animate-slide-up" style={{ animationDelay: '200ms' }}>
+              <p className="text-sm text-surface-500 dark:text-surface-400 italic">No active policy found. Upgrade in the Insurance Plans section.</p>
+            </div>
           )}
         </div>
       </div>

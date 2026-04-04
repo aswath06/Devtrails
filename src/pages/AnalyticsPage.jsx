@@ -32,11 +32,11 @@ export default function AnalyticsPage() {
     const fetchAnalytics = async () => {
       try {
         const token = localStorage.getItem('token');
-        const response = await fetch('http://localhost:3000/api/user/dashboard', {
+        const response = await fetch(`${API_BASE_URL}/user/dashboard`, {
           headers: { 'Authorization': `Bearer ${token}` }
         });
         const result = await response.json();
-        
+
         // Transform backend data for charts
         setData({
           weeklyEarnings: result.weeklyEarnings || [],

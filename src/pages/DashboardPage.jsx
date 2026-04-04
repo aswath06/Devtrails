@@ -12,6 +12,7 @@ import StatCard from '../components/ui/StatCard';
 import AlertCard from '../components/ui/AlertCard';
 import LoadingSkeleton from '../components/ui/LoadingSkeleton';
 import { useAuth } from '../context/AuthContext';
+import { API_BASE_URL } from '../config/api';
 
 export default function DashboardPage() {
   const { user } = useAuth();
@@ -23,7 +24,7 @@ export default function DashboardPage() {
     const fetchDashboard = async () => {
       try {
         const token = localStorage.getItem('token');
-        const response = await fetch('http://localhost:3000/api/user/dashboard', {
+        const response = await fetch(`${API_BASE_URL}/user/dashboard`, {
           headers: { 'Authorization': `Bearer ${token}` }
         });
         if (!response.ok) throw new Error('Failed to fetch dashboard data');

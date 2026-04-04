@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { UserPlus, ShieldPlus, Users, Layout, ArrowLeft, CheckCircle2, AlertCircle } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { API_BASE_URL } from '../config/api';
 
 export default function AdminManagementPage() {
   const [activeTab, setActiveTab] = useState('users');
@@ -22,8 +23,8 @@ export default function AdminManagementPage() {
     try {
       const token = localStorage.getItem('token');
       const [uRes, pRes] = await Promise.all([
-        fetch('http://localhost:3000/api/admin/users', { headers: { 'Authorization': `Bearer ${token}` } }),
-        fetch('http://localhost:3000/api/plans')
+        fetch(`${API_BASE_URL}/admin/users`, { headers: { 'Authorization': `Bearer ${token}` } }),
+        fetch(`${API_BASE_URL}/plans`)
       ]);
       const uData = await uRes.json();
       const pData = await pRes.json();
@@ -40,7 +41,7 @@ export default function AdminManagementPage() {
     e.preventDefault();
     try {
       const token = localStorage.getItem('token');
-      const res = await fetch('http://localhost:3000/api/admin/users', {
+      const res = await fetch(`${API_BASE_URL}/admin/users`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
         body: JSON.stringify(userForm)
@@ -58,7 +59,7 @@ export default function AdminManagementPage() {
     e.preventDefault();
     try {
       const token = localStorage.getItem('token');
-      const res = await fetch('http://localhost:3000/api/admin/plans', {
+      const res = await fetch(`${API_BASE_URL}/admin/plans`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
         body: JSON.stringify({ ...planForm, features: planForm.features.split('\n').filter(f => f.trim()) })
@@ -289,7 +290,7 @@ export default function AdminManagementPage() {
                         {f}
                       </li>
                     )) : (
-                       <li className="text-xs text-surface-400 italic">No features listed</li>
+                      <li className="text-xs text-surface-400 italic">No features listed</li>
                     )}
                   </ul>
                   <div className="pt-4 border-t border-surface-100 dark:border-surface-800 text-xs text-surface-400">
@@ -299,7 +300,7 @@ export default function AdminManagementPage() {
               ))}
               {safePlans.length === 0 && (
                 <div className="col-span-2 p-8 text-center text-surface-500 italic bg-surface-50 dark:bg-surface-800/50 rounded-2xl">
-                   No insurance plans available.
+                  No insurance plans available.
                 </div>
               )}
             </div>

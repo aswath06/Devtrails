@@ -1,5 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Shield, Activity, Star } from 'lucide-react';
+import { API_BASE_URL } from '../config/api';
+import { useAuth } from '../context/AuthContext';
 import PlanCard from '../components/ui/PlanCard';
 import LoadingSkeleton from '../components/ui/LoadingSkeleton';
 
@@ -16,17 +18,17 @@ export default function PlansPage() {
       try {
         const token = localStorage.getItem('token');
         const [pRes, dRes] = await Promise.all([
-          fetch('http://localhost:3000/api/plans'),
-          fetch('http://localhost:3000/api/user/dashboard', {
+          fetch(`${API_BASE_URL}/plans`),
+          fetch(`${API_BASE_URL}/user/dashboard`, {
             headers: { 'Authorization': `Bearer ${token}` }
           })
         ]);
         const pData = await pRes.json();
         const dData = await dRes.json();
-        
+
         setPlans(pData);
         setActivePlan(dData.activePolicy?.name || null);
-        
+
         // Dynamic risk simulation (or get from backend if available)
         const score = Math.floor(Math.random() * 40) + 10;
         setRisk({
@@ -46,16 +48,16 @@ export default function PlansPage() {
   const handleBuy = async (plan) => {
     try {
       const token = localStorage.getItem('token');
-      const res = await fetch('http://localhost:3000/api/user/buy-plan', {
+      const res = await fetch(`${API_BASE_URL}/user/buy-plan`, {
         method: 'POST',
-        headers: { 
+        headers: {
           'Content-Type': 'application/json',
-          'Authorization': `Bearer ${token}` 
+          'Authorization': `Bearer ${token}`
         },
         body: JSON.stringify({ planId: plan.id })
       });
       if (!res.ok) throw new Error('Purchase failed');
-      
+
       setActivePlan(plan.name);
       setPurchasedName(plan.name);
       setShowSuccess(true);

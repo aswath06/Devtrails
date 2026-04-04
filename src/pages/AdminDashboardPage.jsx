@@ -9,6 +9,7 @@ import {
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import LoadingSkeleton from '../components/ui/LoadingSkeleton';
+import { API_BASE_URL } from '../config/api';
 
 const COLORS = ['#6366f1', '#10b981', '#f59e0b', '#ef4444', '#8b5cf6', '#06b6d4'];
 
@@ -37,7 +38,7 @@ export default function AdminDashboardPage() {
     const fetchStats = async () => {
       try {
         const token = localStorage.getItem('token');
-        const response = await fetch('http://localhost:3000/api/admin/stats', {
+        const response = await fetch(`${API_BASE_URL}/admin/stats`, {
           headers: { 'Authorization': `Bearer ${token}` }
         });
         if (!response.ok) throw new Error('Failed to fetch admin stats');
@@ -73,8 +74,8 @@ export default function AdminDashboardPage() {
           <p className="text-sm text-red-600 dark:text-red-300 mb-4">
             Could not connect to the backend server. Please ensure the database is initialized and the server is running.
           </p>
-          <button 
-            onClick={() => window.location.reload()} 
+          <button
+            onClick={() => window.location.reload()}
             className="px-6 py-2 bg-red-600 text-white rounded-xl font-semibold hover:bg-red-700 transition-colors"
           >
             Retry Connection
@@ -162,7 +163,7 @@ export default function AdminDashboardPage() {
               </ResponsiveContainer>
             ) : (
               <div className="h-full flex items-center justify-center bg-surface-50 dark:bg-surface-800/50 rounded-2xl border border-dashed border-surface-200 dark:border-surface-700">
-                 <p className="text-surface-400 text-sm">No chart data available.</p>
+                <p className="text-surface-400 text-sm">No chart data available.</p>
               </div>
             )}
           </div>
@@ -211,9 +212,9 @@ export default function AdminDashboardPage() {
                     </td>
                   </tr>
                 )) : (
-                   <tr>
-                     <td colSpan="3" className="py-8 text-center text-surface-500 italic">No zone data available.</td>
-                   </tr>
+                  <tr>
+                    <td colSpan="3" className="py-8 text-center text-surface-500 italic">No zone data available.</td>
+                  </tr>
                 )}
               </tbody>
             </table>

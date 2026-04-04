@@ -80,19 +80,19 @@ export default function TriggerSimulationPage() {
     // Stage 4: Claiming
     setCurrentStage(4);
     addLog(`📋 Auto-generating claim...`, 'info');
-    
+
     // BACKEND INTEGRATION: Create a real claim for the user
     try {
-        const token = localStorage.getItem('token');
-        await fetch('http://localhost:3000/api/user/buy-plan', { // Reusing purchase logic or similar for demo
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
-            body: JSON.stringify({ triggerName: trigger.name, amount: trigger.avgPayout })
-        });
-        // Note: Realistically we'd have a /api/claims/trigger endpoint, 
-        // but for this demo simulation we'll just log success.
+      const token = localStorage.getItem('token');
+      await fetch(`${API_BASE_URL}/claims/trigger`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+        body: JSON.stringify({ triggerName: trigger.name, amount: trigger.avgPayout })
+      });
+      // Note: Realistically we'd have a /api/claims/trigger endpoint, 
+      // but for this demo simulation we'll just log success.
     } catch (e) {
-        console.error(e);
+      console.error(e);
     }
 
     await delay(700);
@@ -158,11 +158,10 @@ export default function TriggerSimulationPage() {
                 key={trigger.id}
                 onClick={() => !simulating && setSelectedTrigger(trigger)}
                 disabled={simulating}
-                className={`relative glass-card text-left transition-all duration-300 animate-slide-up ${
-                  isSelected
+                className={`relative glass-card text-left transition-all duration-300 animate-slide-up ${isSelected
                     ? 'ring-2 ring-primary-500 dark:ring-primary-400 !bg-primary-50 dark:!bg-primary-900/10'
                     : 'hover:scale-[1.02]'
-                } ${simulating ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer'}`}
+                  } ${simulating ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer'}`}
                 style={{ animationDelay: `${i * 60}ms` }}
               >
                 <div className={`w-10 h-10 rounded-xl bg-gradient-to-br ${trigger.color} flex items-center justify-center mb-3 shadow-md`}>
@@ -215,11 +214,10 @@ export default function TriggerSimulationPage() {
 
                 return (
                   <div key={stage.key} className="flex items-center gap-3">
-                    <div className={`w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 transition-all duration-500 ${
-                      isComplete ? 'bg-accent-500 text-white' :
-                      isActive ? 'bg-primary-500 text-white animate-pulse' :
-                      'bg-surface-200 dark:bg-surface-700 text-surface-400'
-                    }`}>
+                    <div className={`w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 transition-all duration-500 ${isComplete ? 'bg-accent-500 text-white' :
+                        isActive ? 'bg-primary-500 text-white animate-pulse' :
+                          'bg-surface-200 dark:bg-surface-700 text-surface-400'
+                      }`}>
                       {isComplete ? (
                         <CheckCircle2 size={16} />
                       ) : isActive ? (
@@ -228,16 +226,14 @@ export default function TriggerSimulationPage() {
                         <span className="text-xs font-semibold">{i + 1}</span>
                       )}
                     </div>
-                    <div className={`flex-1 py-2 px-3 rounded-lg transition-all duration-300 ${
-                      isActive ? 'bg-primary-50 dark:bg-primary-900/20 border border-primary-200 dark:border-primary-800' :
-                      isComplete ? 'bg-accent-50 dark:bg-accent-900/10' :
-                      ''
-                    }`}>
-                      <p className={`text-sm font-medium ${
-                        isComplete ? 'text-accent-600 dark:text-accent-400' :
-                        isActive ? 'text-primary-600 dark:text-primary-400' :
-                        'text-surface-400'
+                    <div className={`flex-1 py-2 px-3 rounded-lg transition-all duration-300 ${isActive ? 'bg-primary-50 dark:bg-primary-900/20 border border-primary-200 dark:border-primary-800' :
+                        isComplete ? 'bg-accent-50 dark:bg-accent-900/10' :
+                          ''
                       }`}>
+                      <p className={`text-sm font-medium ${isComplete ? 'text-accent-600 dark:text-accent-400' :
+                          isActive ? 'text-primary-600 dark:text-primary-400' :
+                            'text-surface-400'
+                        }`}>
                         {stage.label}
                       </p>
                     </div>
@@ -258,11 +254,10 @@ export default function TriggerSimulationPage() {
             </h3>
             <div className="bg-surface-900 dark:bg-black rounded-xl p-4 h-80 overflow-y-auto font-mono text-xs space-y-1.5">
               {logs.map((log, i) => (
-                <div key={i} className={`flex gap-2 ${
-                  log.type === 'success' ? 'text-accent-400' :
-                  log.type === 'alert' ? 'text-amber-400' :
-                  'text-surface-300'
-                }`}>
+                <div key={i} className={`flex gap-2 ${log.type === 'success' ? 'text-accent-400' :
+                    log.type === 'alert' ? 'text-amber-400' :
+                      'text-surface-300'
+                  }`}>
                   <span className="text-surface-500 flex-shrink-0">[{log.time}]</span>
                   <span>{log.message}</span>
                 </div>

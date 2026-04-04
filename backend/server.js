@@ -7,7 +7,22 @@ const db = require('./db');
 require('dotenv').config();
 
 const app = express();
-app.use(cors());
+
+const allowedOrigins = [
+  'http://localhost:5173',
+  process.env.FRONTEND_URL
+].filter(Boolean);
+
+app.use(cors({
+  origin: function (origin, callback) {
+    if (!origin || allowedOrigins.includes(origin)) {
+      callback(null, true);
+    } else {
+      callback(new Error('Not allowed by CORS'));
+    }
+  },
+  credentials: true
+}));
 app.use(express.json());
 
 const PORT = process.env.PORT || 3000;
@@ -125,6 +140,27 @@ app.post('/api/login', async (req, res) => {
     });
   } catch (error) {
     console.error('Login error:', error);
+    res.status(500).json({ message: 'Server error' });
+  }
+});
+
+// Get Current User Route
+app.get('/api/auth/me', verifyToken, async (req, res) => {
+  try {
+    // If admin is logged in (from email in token)
+    if (req.user.email === process.env.ADMIN_EMAIL) {
+      return res.status(200).json({
+        user: { name: 'Admin', email: req.user.email, role: 'admin' }
+      });
+    }
+
+    // Otherwise fetch from DB
+    const [users] = await db.execute('SELECT id, name, email, platform, role FROM users WHERE id = ?', [req.user.id]);
+    if (users.length === 0) return res.status(404).json({ message: 'User not found' });
+
+    res.status(200).json({ user: users[0] });
+  } catch (error) {
+    console.error('Auth check error:', error);
     res.status(500).json({ message: 'Server error' });
   }
 });
