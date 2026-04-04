@@ -208,7 +208,18 @@ app.get('/api/admin/users', verifyToken, verifyAdmin, async (req, res) => {
 // Admin: Create User
 app.post('/api/admin/users', verifyToken, verifyAdmin, async (req, res) => {
   const { name, email, password, role, platform } = req.body;
+  
+  if (!name || !email) {
+    return res.status(400).json({ message: 'Name and email are required' });
+  }
+
   try {
+    // Check if user already exists
+    const [existingUsers] = await db.execute('SELECT * FROM users WHERE email = ?', [email]);
+    if (existingUsers.length > 0) {
+      return res.status(400).json({ message: 'User with this email already exists' });
+    }
+
     const hashedPassword = await bcrypt.hash(password || '123456', 10);
     await db.execute(
       'INSERT INTO users (name, email, password, role, platform) VALUES (?, ?, ?, ?, ?)',
@@ -217,7 +228,7 @@ app.post('/api/admin/users', verifyToken, verifyAdmin, async (req, res) => {
     res.status(201).json({ message: 'User created successfully' });
   } catch (error) {
     console.error('Admin create user error:', error);
-    res.status(500).json({ message: 'Server error: Check if user exists' });
+    res.status(500).json({ message: 'Server error: Could not create user' });
   }
 });
 
