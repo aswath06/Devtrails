@@ -307,4 +307,7 @@ app.post('/api/user/buy-plan', verifyToken, async (req, res) => {
   }
 });
 
-app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
+app.listen(PORT, () => {
+    console.log(`🚀 SERVER SUCCESS: Listening on port ${PORT}`);
+    console.log(`📡 CORS ALLOWED: ${allowedOrigins.join(', ')}`);
+});

@@ -16,13 +16,17 @@ const promisePool = pool.promise();
 
 promisePool.getConnection()
   .then(connection => {
-    console.log(`Connected to MySQL database: ${process.env.DB_NAME}`);
+    console.log(`✅ DATABASE SUCCESS: Connected to '${process.env.DB_NAME}' as '${process.env.DB_USER}'`);
     connection.release();
   })
   .catch(err => {
-    console.error('DATABASE CONNECTION ERROR:', err.message);
+    console.error('❌ DATABASE ERROR:', err.message);
     if (err.code === 'ER_BAD_DB_ERROR') {
-      console.error(`ACTION REQUIRED: Database '${process.env.DB_NAME}' does not exist. Please run schema.sql.`);
+      console.error(`👉 ACTION REQUIRED: Database '${process.env.DB_NAME}' does not exist. Please run schema.sql.`);
+    } else if (err.code === 'ER_ACCESS_DENIED_ERROR') {
+      console.error(`👉 ACTION REQUIRED: Access denied for user '${process.env.DB_USER}'. Please check your DB_PASS.`);
+    } else {
+      console.error(`👉 Potential issues: DB_HOST='${process.env.DB_HOST}', PORT default 3306. Is MySQL running?`);
     }
   });
 
