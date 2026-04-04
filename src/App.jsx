@@ -11,6 +11,7 @@ import ClaimsPage from './pages/ClaimsPage';
 import AnalyticsPage from './pages/AnalyticsPage';
 import ProfilePage from './pages/ProfilePage';
 import AdminDashboardPage from './pages/AdminDashboardPage';
+import AdminManagementPage from './pages/AdminManagementPage';
 import FraudDetectionPage from './pages/FraudDetectionPage';
 import TriggerSimulationPage from './pages/TriggerSimulationPage';
 
@@ -69,7 +70,8 @@ function AppRoutes() {
         <Route path="/analytics" element={<AnalyticsPage />} />
         <Route path="/trigger-sim" element={<TriggerSimulationPage />} />
         <Route path="/profile" element={<ProfilePage />} />
-        <Route path="/admin" element={<AdminDashboardPage />} />
+        <Route path="/admin-dashboard" element={<AdminDashboardPage />} />
+        <Route path="/admin-management" element={<AdminManagementPage />} />
         <Route path="/fraud" element={<FraudDetectionPage />} />
       </Route>
 
