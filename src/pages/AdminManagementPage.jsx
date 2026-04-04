@@ -46,7 +46,10 @@ export default function AdminManagementPage() {
         headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
         body: JSON.stringify(userForm)
       });
-      if (!res.ok) throw new Error('Failed to create user');
+      
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.message || 'Failed to create user');
+      
       setMessage({ type: 'success', text: 'User created successfully!' });
       setUserForm({ name: '', email: '', password: '', role: 'user', platform: 'Zomato' });
       fetchData();
@@ -64,7 +67,10 @@ export default function AdminManagementPage() {
         headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
         body: JSON.stringify({ ...planForm, features: planForm.features.split('\n').filter(f => f.trim()) })
       });
-      if (!res.ok) throw new Error('Failed to create plan');
+      
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.message || 'Failed to create plan');
+      
       setMessage({ type: 'success', text: 'Plan created successfully!' });
       setPlanForm({ name: '', price: '', coverage: '', description: '', features: '', color: 'from-blue-500 to-cyan-500' });
       fetchData();
